@@ -1,15 +1,15 @@
--- =====================================================================
+
 -- Little Lemon Database Capstone Project (LittleLemonDB)
 -- Generated directly from LittleLemon_data.xlsx columns
--- =====================================================================
+
 
 DROP DATABASE IF EXISTS `LittleLemonDB`;
 CREATE DATABASE `LittleLemonDB` DEFAULT CHARACTER SET utf8mb4;
 USE `LittleLemonDB`;
 
--- ---------------------------------------------------------------------
+
 -- Table: Customers
--- ---------------------------------------------------------------------
+
 CREATE TABLE `Customers` (
   `CustomerID` VARCHAR(20) NOT NULL,
   `CustomerName` VARCHAR(100) NOT NULL,
@@ -20,9 +20,7 @@ CREATE TABLE `Customers` (
   PRIMARY KEY (`CustomerID`)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Table: MenuItems
--- ---------------------------------------------------------------------
 CREATE TABLE `MenuItems` (
   `MenuItemsID` INT NOT NULL AUTO_INCREMENT,
   `CourseName` VARCHAR(100) NULL,
@@ -33,9 +31,7 @@ CREATE TABLE `MenuItems` (
   PRIMARY KEY (`MenuItemsID`)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Table: Menus
--- ---------------------------------------------------------------------
 CREATE TABLE `Menus` (
   `MenuID` INT NOT NULL AUTO_INCREMENT,
   `CuisineName` VARCHAR(100) NOT NULL,
@@ -45,9 +41,7 @@ CREATE TABLE `Menus` (
     REFERENCES `MenuItems` (`MenuItemsID`) ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Table: Bookings
--- ---------------------------------------------------------------------
 CREATE TABLE `Bookings` (
   `BookingID` INT NOT NULL AUTO_INCREMENT,
   `BookingDate` DATE NOT NULL,
@@ -58,9 +52,7 @@ CREATE TABLE `Bookings` (
     REFERENCES `Customers` (`CustomerID`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Table: Orders
--- ---------------------------------------------------------------------
 CREATE TABLE `Orders` (
   `RowNumber` INT NOT NULL,
   `OrderID` VARCHAR(20) NOT NULL,
@@ -80,9 +72,7 @@ CREATE TABLE `Orders` (
     REFERENCES `Menus` (`MenuID`) ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
 -- Sample Data (first 5 rows from LittleLemon_data.xlsx)
--- ---------------------------------------------------------------------
 INSERT IGNORE INTO `Customers` VALUES ('72-055-7985', 'Laney Fadden', 'Daruoyan', 'China', '993-0031', 'CN');
 INSERT IGNORE INTO `Customers` VALUES ('65-353-0657', 'Giacopo Bramich', 'Ongjin', 'North Korea', '216282', 'KP');
 INSERT IGNORE INTO `Customers` VALUES ('90-876-6799', 'Lia Bonar', 'Quince Mil', 'Peru', '663246', 'PE');
@@ -111,9 +101,7 @@ INSERT INTO `Orders` VALUES (3, '65-351-6434', '2021-08-17', '2020-04-24', '90-8
 INSERT INTO `Orders` VALUES (4, '36-917-2834', '2021-08-14', '2020-04-13', '73-873-4827', 4, 220.00, 330.00, 3, 11.23, 5.49);
 INSERT INTO `Orders` VALUES (5, '86-114-9232', '2020-12-20', '2021-02-02', '80-927-5246', 5, 320.00, 480.00, 2, 51.05, 63.64);
 
--- ---------------------------------------------------------------------
 -- Stored Procedures (All 5 Required Capstone Procedures)
--- ---------------------------------------------------------------------
 DELIMITER //
 
 -- 1. GetMaxQuantity()
