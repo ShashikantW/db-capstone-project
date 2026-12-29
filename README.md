@@ -3,6 +3,9 @@
 This repository contains my submission for the **Meta Database Engineer Capstone** project on Coursera.
 
 ## Project Structure
+
+## Entity-Relationship Diagram
+![Little Lemon DB ERD](LittleLemonDB_ERD.png)
 - `LittleLemonDB.sql` — MySQL schema (3NF normalized), sample data from `LittleLemon_data.xlsx`, and all 5 required stored procedures:
   - `GetMaxQuantity()`
   - `ManageBooking(booking_date, table_no)`
@@ -12,7 +15,7 @@ This repository contains my submission for the **Meta Database Engineer Capstone
 - `LittleLemonDB_ERD.png` — Entity-Relationship Diagram showing the normalized tables and foreign-key relationships.
 - `little_lemon_client.py` — Python client (`mysql-connector-python`) connecting to `LittleLemonDB` and invoking all 5 stored procedures.
 
-## Dataset Summary (`LittleLemon_data.xlsx`)
+## Dataset Summary (
 - **Total Records:** 21,000 orders
 - **Normalized Tables:** `Customers`, `MenuItems`, `Menus`, `Bookings`, `Orders`
 
@@ -23,4 +26,4 @@ This repository contains my submission for the **Meta Database Engineer Capstone
    ```bash
    python little_lemon_client.py
    ```
-4. Connect **Tableau Desktop** to `LittleLemon_data.xlsx` (or `LittleLemonDB`) to open/build your dashboard worksheets.
+
